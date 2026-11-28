@@ -63,7 +63,7 @@ class GrantServiceImpl(GrantService):
         )
         self.researchers[researcher.id] = researcher
         self.next_researcher_id += 1
-        return {"message": "Регистрация завершена.", "id": researcher.id}
+        return {"id": researcher.id, "message": "Регистрация завершена."}
 
     def login(self, email, password):
         email = email.strip().lower()
@@ -139,8 +139,9 @@ class GrantServiceImpl(GrantService):
                                   "На рассмотрении", datetime.now().strftime("%Y-%m-%d %H:%M"))
         self.applications[application.id] = application
         self.next_application_id += 1
-        return {"message": "Заявка отправлена. Её статус: «На рассмотрении».",
-                "id": application.id, "status": application.status}
+        return {"id": application.id,
+                "message": "Заявка отправлена. Её статус: «На рассмотрении».",
+                "status": application.status}
 
     def find_application(self, application_id):
         application = self.applications.get(application_id)
