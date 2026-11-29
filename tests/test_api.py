@@ -2,11 +2,12 @@ import unittest
 from fastapi.testclient import TestClient
 import backend
 from service_impl import GrantServiceImpl
+from tests.fakes import FakeDAO
 
 
 class ApiTests(unittest.TestCase):
     def setUp(self):
-        backend.service = GrantServiceImpl()
+        backend.service = GrantServiceImpl(FakeDAO())
         self.client = TestClient(backend.app)
 
     def test_existing_get_routes(self):
@@ -15,6 +16,15 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/grants/1").status_code, 200)
         self.assertEqual(self.client.get("/api/grants/999").status_code, 404)
         self.assertEqual(self.client.get("/api/grants/abc").status_code, 400)
+
+    def test_create_grant_returns_location(self):
+        response = self.client.post("/api/grants", json={
+            "name": "Тестовый грант", "description": "Описание", "direction": "Биология",
+            "amount": 1000, "date_start": "2026-01-01", "date_end": "2026-12-31", "active": True
+        })
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.headers["location"], f"/api/grants/{response.json()['id']}")
+        self.assertEqual(self.client.get(response.headers["location"]).status_code, 200)
 
     def test_create_and_read_application_with_location(self):
         registered = self.client.post("/api/researchers", json={

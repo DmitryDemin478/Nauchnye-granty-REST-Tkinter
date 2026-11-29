@@ -1,4 +1,5 @@
 test_create_and_read_application_with_location (test_api.ApiTests.test_create_and_read_application_with_location) ... ok
+test_create_grant_returns_location (test_api.ApiTests.test_create_grant_returns_location) ... ok
 test_duplicate_returns_409 (test_api.ApiTests.test_duplicate_returns_409) ... ok
 test_existing_get_routes (test_api.ApiTests.test_existing_get_routes) ... ok
 test_invalid_dto_returns_400_without_creating_application (test_api.ApiTests.test_invalid_dto_returns_400_without_creating_application) ... ok
@@ -20,6 +21,6 @@ test_existing_grant_list_and_search (test_service.GrantServiceTests.test_existin
 test_state_is_reset_after_new_service_instance (test_service.GrantServiceTests.test_state_is_reset_after_new_service_instance) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.038s
+Ran 21 tests in 0.041s
 
 OK

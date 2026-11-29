@@ -3,12 +3,14 @@ from datetime import date
 from types import SimpleNamespace
 
 from schemas import GrantCreateRequest, ResearcherCreateRequest
-from service_impl import GrantServiceImpl, ServiceError
+from service_impl import GrantServiceImpl
+from tests.fakes import FakeDAO
+from service_impl import ServiceError
 
 
 class GrantServiceTests(unittest.TestCase):
     def setUp(self):
-        self.service = GrantServiceImpl()
+        self.service = GrantServiceImpl(FakeDAO())
         self.researcher = ResearcherCreateRequest(
             fio="Иванов Иван Иванович", specialty="Биология", degree="Кандидат наук",
             achievements="Публикации", email="ivan@example.ru", password="1234"
@@ -68,7 +70,7 @@ class GrantServiceTests(unittest.TestCase):
 
     def test_state_is_reset_after_new_service_instance(self):
         self.service.create_application(self.researcher_id, 1)
-        new_service = GrantServiceImpl()
+        new_service = GrantServiceImpl(FakeDAO())
         self.assertEqual(new_service.list_applications(), [])
         self.assertEqual(len(new_service.find_grants()), 3)
 

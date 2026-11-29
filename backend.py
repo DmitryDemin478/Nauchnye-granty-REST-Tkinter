@@ -12,14 +12,15 @@ from schemas import (
     ApplicationCreateRequest,
 )
 from service_impl import GrantServiceImpl, ServiceError
+from dao import PostgresDAO
 
 app = FastAPI(
     title="REST-сервис «Научные гранты»",
-    version="3.0.0",
-    description="Лабораторная работа №3. Разделение контроллеров, валидация, бизнес-правила."
+    version="4.0.0",
+    description="Лабораторная работа №4. Постоянное хранение данных в PostgreSQL."
 )
 
-service = GrantServiceImpl()
+service = GrantServiceImpl(PostgresDAO())
 
 
 # --- Обработчики ошибок ---
@@ -112,14 +113,16 @@ def get_grant(grant_id: int):
 
 
 @grants_router.post("", status_code=201, summary="Добавление гранта")
-def create_grant(data: GrantCreateRequest):
+def create_grant(data: GrantCreateRequest, response: Response):
     """
     Создание нового гранта.
     
     БП-02: сумма > 0.
     БП-03: дата окончания не раньше даты начала.
     """
-    return service.create_grant(data)
+    result = service.create_grant(data)
+    response.headers["Location"] = f"/api/grants/{result['id']}"
+    return result
 
 
 @grants_router.put("/{grant_id}", summary="Изменение гранта")
